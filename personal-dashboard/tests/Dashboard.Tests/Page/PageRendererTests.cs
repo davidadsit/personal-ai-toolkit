@@ -443,7 +443,7 @@ public class PageRendererTests
     [Fact]
     public void Workspace_theme_replaces_the_built_in_theme()
     {
-        var html = Render(theme: "company", workspaceTheme: ":root { --project-hue-0: 214; }");
+        var html = Render(theme: "company", workspaceTheme: PageAssets.Theme("default").Replace("--project-hue-0: 210;", "--project-hue-0: 214;"));
 
         Assert.Contains("--project-hue-0: 214;", html);
         Assert.DoesNotContain("--project-hue-0: 210;", html);

@@ -18,7 +18,7 @@ public static class PageRenderer
             <title>Dashboard</title>
             <link rel="icon" type="image/svg+xml" href="{PageAssets.FaviconDataUri}">
             <style>
-            {content.Snapshot.WorkspaceTheme ?? PageAssets.Theme(settings.Theme)}
+            {ThemeStylesheet.For(settings.Theme, content.Snapshot.WorkspaceTheme)}
             {PageAssets.Styles}
             </style>
             </head>
