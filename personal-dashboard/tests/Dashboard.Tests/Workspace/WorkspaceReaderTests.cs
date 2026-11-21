@@ -34,9 +34,9 @@ public sealed class WorkspaceReaderTests : IDisposable
         WriteFile("dashboard.json", """{ "theme": "company" }""");
         WriteFile("themes/company.css", ":root { --accent: #0e7bfb; }");
 
-        var settings = new WorkspaceReader(root).Read().Settings;
+        var snapshot = new WorkspaceReader(root).Read();
 
-        Assert.Equal(":root { --accent: #0e7bfb; }", settings.WorkspaceThemeCss);
+        Assert.Equal(":root { --accent: #0e7bfb; }", snapshot.WorkspaceTheme);
     }
 
     [Fact]
@@ -44,7 +44,7 @@ public sealed class WorkspaceReaderTests : IDisposable
     {
         WriteFile("dashboard.json", """{ "theme": "autumn" }""");
 
-        Assert.Null(new WorkspaceReader(root).Read().Settings.WorkspaceThemeCss);
+        Assert.Null(new WorkspaceReader(root).Read().WorkspaceTheme);
     }
 
     [Fact]
@@ -53,7 +53,7 @@ public sealed class WorkspaceReaderTests : IDisposable
         WriteFile("dashboard.json", """{ "theme": "../secret" }""");
         WriteFile("secret.css", ":root {}");
 
-        Assert.Null(new WorkspaceReader(root).Read().Settings.WorkspaceThemeCss);
+        Assert.Null(new WorkspaceReader(root).Read().WorkspaceTheme);
     }
 
     [Fact]

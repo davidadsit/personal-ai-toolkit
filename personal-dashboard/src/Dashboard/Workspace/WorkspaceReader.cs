@@ -11,7 +11,6 @@ public sealed class WorkspaceReader(string root)
     public WorkspaceSnapshot Read()
     {
         var settings = FeedJson.ReadIfExists<DashboardSettings>(paths.Settings) ?? new DashboardSettings();
-        settings = settings with { WorkspaceThemeCss = ReadWorkspaceTheme(settings.Theme) };
         return new(
             settings,
             ReadPlans(),
@@ -19,20 +18,19 @@ public sealed class WorkspaceReader(string root)
             FeedJson.ReadIfExists<EmailsFeed>(paths.Emails),
             FeedJson.ReadIfExists<OpenItemsFeed>(paths.OpenItems),
             ReadListPanels(settings.Panels),
-            FeedJson.ReadIfExists<WeatherFeed>(paths.Weather));
+            FeedJson.ReadIfExists<WeatherFeed>(paths.Weather),
+            ReadWorkspaceTheme(settings.Theme));
     }
 
     private string? ReadWorkspaceTheme(string name)
     {
-        if (!ThemeName.IsMatch(name))
+        if (!ThemeName.IsValid(name))
         {
             return null;
         }
         var file = paths.Theme(name);
         return File.Exists(file) ? File.ReadAllText(file) : null;
     }
-
-    private static readonly System.Text.RegularExpressions.Regex ThemeName = new("^[a-z][a-z0-9-]*$");
 
     private IReadOnlyList<ListPanel> ReadListPanels(IReadOnlyList<ListPanelSettings> panels)
     {

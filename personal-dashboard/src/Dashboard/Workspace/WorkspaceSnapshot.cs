@@ -10,4 +10,5 @@ public sealed record WorkspaceSnapshot(
     EmailsFeed? Emails,
     OpenItemsFeed? OpenItems,
     IReadOnlyList<ListPanel> ListPanels,
-    WeatherFeed? Weather);
+    WeatherFeed? Weather,
+    string? WorkspaceTheme);
