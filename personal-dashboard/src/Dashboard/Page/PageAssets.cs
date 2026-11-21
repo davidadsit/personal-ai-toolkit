@@ -1,4 +1,6 @@
 using PersonalDashboard.Weather;
+using PersonalDashboard.Workspace;
+
 namespace PersonalDashboard.Page;
 
 public static class PageAssets
@@ -31,7 +33,8 @@ public static class PageAssets
         var resource = ThemePrefix + name + ".css";
         if (!AvailableThemes().Contains(name))
         {
-            throw new InvalidOperationException($"Unknown theme '{name}'. Available themes: {string.Join(", ", AvailableThemes())}, or a themes/{name}.css file in the workspace.");
+            var workspaceTheme = ThemeName.IsValid(name) ? $", or a themes/{name}.css file in the workspace" : "";
+            throw new InvalidOperationException($"Unknown theme '{name}'. Available themes: {string.Join(", ", AvailableThemes())}{workspaceTheme}.");
         }
         return Read(resource);
     }

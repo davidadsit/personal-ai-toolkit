@@ -459,6 +459,22 @@ public class PageRendererTests
     }
 
     [Fact]
+    public void Unknown_theme_suggests_a_workspace_theme_file()
+    {
+        var error = Assert.Throws<InvalidOperationException>(() => Render(theme: "neon"));
+
+        Assert.Contains("themes/neon.css", error.Message);
+    }
+
+    [Fact]
+    public void Unknown_theme_name_with_a_path_suggests_no_workspace_theme_file()
+    {
+        var error = Assert.Throws<InvalidOperationException>(() => Render(theme: "../secret"));
+
+        Assert.DoesNotContain("themes/", error.Message);
+    }
+
+    [Fact]
     public void Project_list_has_a_projects_label()
     {
         Assert.Contains("<h2 class=\"label\">Projects</h2>", Section(Render(), "projects"));
