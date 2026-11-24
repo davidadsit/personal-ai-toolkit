@@ -56,8 +56,10 @@ For each entry in the `panels` array of `dashboard.json`, if there is one:
 
 ```json
 { "refreshed": "YYYY-MM-DD HH:mm",
-  "rows": [ { "title": "…", "subtitle": "…", "status": "…", "date": "YYYY-MM-DD", "time": "HH:mm", "link": "https://…", "icon": "example.com" } ] }
+  "rows": [ { "title": "…", "subtitle": "…", "status": "…", "date": "YYYY-MM-DD", "time": "HH:mm", "link": "https://…", "statusLink": "https://…", "icon": "example.com" } ] }
 ```
+
+`statusLink` is optional. The page links the status to it, for example a parcel's tracking page.
 
 The page groups rows by date and sorts them by time, so write them in any order.
 

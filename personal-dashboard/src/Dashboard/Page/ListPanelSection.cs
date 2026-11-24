@@ -45,19 +45,21 @@ public static class ListPanelSection
     private static string RenderRow(ListPanelRow row, IReadOnlyDictionary<string, string> icons)
     {
         var icon = icons.TryGetValue(row.Icon ?? "", out var dataUri) ? $"""<img class="row-icon" src="{Encode(dataUri)}" alt="">""" : "";
-        var link = row.Link ?? "";
-        var title = link.StartsWith(LinkPrefix, StringComparison.Ordinal)
-            ? $"""<a href="{Encode(link)}" target="_blank" rel="noopener">{ToHtml(row.Title ?? "")}</a>"""
-            : ToHtml(row.Title ?? "");
+        var title = LinkedIfHttps(row.Link, ToHtml(row.Title ?? ""));
         var subtitle = string.IsNullOrEmpty(row.Subtitle) ? "" : $"""<div class="muted">{ToHtml(row.Subtitle)}</div>""";
         return $"""
             <li class="list-row">
             <div class="row-main"><div class="row-title">{icon}{title}</div>{subtitle}</div>
-            <div class="row-status">{ToHtml(row.Status ?? "")}</div>
+            <div class="row-status">{LinkedIfHttps(row.StatusLink, ToHtml(row.Status ?? ""))}</div>
             <div class="row-when">{Time(row)}</div>
             </li>
             """;
     }
+
+    private static string LinkedIfHttps(string? link, string html) =>
+        link is not null && link.StartsWith(LinkPrefix, StringComparison.Ordinal)
+            ? $"""<a href="{Encode(link)}" target="_blank" rel="noopener">{html}</a>"""
+            : html;
 
     private static string Time(ListPanelRow row) =>
         ParseTime(row.Time) is { } time ? time.ToString("h:mm tt", CultureInfo.InvariantCulture) : "";

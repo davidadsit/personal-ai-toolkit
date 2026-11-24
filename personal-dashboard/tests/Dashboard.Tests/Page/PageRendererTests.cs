@@ -140,6 +140,23 @@ public class PageRendererTests
         Assert.DoesNotContain("javascript:", panel);
     }
 
+    [Fact]
+    public void List_panel_row_status_links_to_its_status_link_in_a_new_tab()
+    {
+        var panel = RenderParcels(new ListPanelRow("Garden hose", Status: "Shipped", StatusLink: "https://carrier.example/track/1001"));
+
+        Assert.Contains("<div class=\"row-status\"><a href=\"https://carrier.example/track/1001\" target=\"_blank\" rel=\"noopener\">Shipped</a></div>", panel);
+    }
+
+    [Fact]
+    public void List_panel_row_status_is_plain_text_when_its_status_link_is_not_https()
+    {
+        var panel = RenderParcels(new ListPanelRow("Rake", Status: "Ordered", StatusLink: "javascript:alert(1)"));
+
+        Assert.Contains("<div class=\"row-status\">Ordered</div>", panel);
+        Assert.DoesNotContain("javascript:", panel);
+    }
+
     private static readonly WeatherSettings TwoTowns = new()
     {
         Places = [new WeatherPlace("Springfield", 39.8, -89.65), new WeatherPlace("Shelbyville", 39.4, -88.8)],
