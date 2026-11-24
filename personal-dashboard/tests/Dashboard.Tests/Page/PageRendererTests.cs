@@ -141,11 +141,11 @@ public class PageRendererTests
     }
 
     [Fact]
-    public void List_panel_row_status_links_to_its_status_link_in_a_new_tab()
+    public void List_panel_row_status_links_to_its_status_link_in_a_new_tab_marked_with_an_arrow()
     {
         var panel = RenderParcels(new ListPanelRow("Garden hose", Status: "Shipped", StatusLink: "https://carrier.example/track/1001"));
 
-        Assert.Contains("<div class=\"row-status\"><a href=\"https://carrier.example/track/1001\" target=\"_blank\" rel=\"noopener\">Shipped</a></div>", panel);
+        Assert.Contains("<div class=\"row-status\"><a href=\"https://carrier.example/track/1001\" target=\"_blank\" rel=\"noopener\">Shipped <span aria-hidden=\"true\">↗</span></a></div>", panel);
     }
 
     [Fact]

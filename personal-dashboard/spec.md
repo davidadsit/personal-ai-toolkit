@@ -311,7 +311,7 @@ Each project takes one of the theme's 10 colours, cycled by its position in the 
 - **Groups:** rows are grouped by date under a small heading such as "Tue 11/24". Rows without a valid date go under "No date", last.
 - **Each row:**
   - Left: the vendor icon when there is one, then the title, a link opening a new tab when `link` starts with `https://`, with the subtitle muted below it.
-  - Middle: the status, a link opening a new tab when `statusLink` starts with `https://`.
+  - Middle: the status, a link opening a new tab when `statusLink` starts with `https://`, followed by ↗ so it stands out from a status without a link.
   - Right: the time as "2:00 PM" when there is one.
   - Title, subtitle and status allow inline Markdown.
   - Rows are compact: 4px above and below, and the status and date never wrap, so a row with a short title and no subtitle takes one line.

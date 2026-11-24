@@ -45,21 +45,28 @@ public static class ListPanelSection
     private static string RenderRow(ListPanelRow row, IReadOnlyDictionary<string, string> icons)
     {
         var icon = icons.TryGetValue(row.Icon ?? "", out var dataUri) ? $"""<img class="row-icon" src="{Encode(dataUri)}" alt="">""" : "";
-        var title = LinkedIfHttps(row.Link, ToHtml(row.Title ?? ""));
+        var title = ToHtml(row.Title ?? "");
         var subtitle = string.IsNullOrEmpty(row.Subtitle) ? "" : $"""<div class="muted">{ToHtml(row.Subtitle)}</div>""";
         return $"""
             <li class="list-row">
-            <div class="row-main"><div class="row-title">{icon}{title}</div>{subtitle}</div>
-            <div class="row-status">{LinkedIfHttps(row.StatusLink, ToHtml(row.Status ?? ""))}</div>
+            <div class="row-main"><div class="row-title">{icon}{(IsHttps(row.Link) ? Link(row.Link!, title) : title)}</div>{subtitle}</div>
+            <div class="row-status">{Status(row)}</div>
             <div class="row-when">{Time(row)}</div>
             </li>
             """;
     }
 
-    private static string LinkedIfHttps(string? link, string html) =>
-        link is not null && link.StartsWith(LinkPrefix, StringComparison.Ordinal)
-            ? $"""<a href="{Encode(link)}" target="_blank" rel="noopener">{html}</a>"""
-            : html;
+    private static string Status(ListPanelRow row)
+    {
+        var status = ToHtml(row.Status ?? "");
+        return IsHttps(row.StatusLink) ? Link(row.StatusLink!, status + OpensElsewhereMark) : status;
+    }
+
+    private const string OpensElsewhereMark = """ <span aria-hidden="true">↗</span>""";
+
+    private static bool IsHttps(string? link) => link is not null && link.StartsWith(LinkPrefix, StringComparison.Ordinal);
+
+    private static string Link(string link, string html) => $"""<a href="{Encode(link)}" target="_blank" rel="noopener">{html}</a>""";
 
     private static string Time(ListPanelRow row) =>
         ParseTime(row.Time) is { } time ? time.ToString("h:mm tt", CultureInfo.InvariantCulture) : "";
