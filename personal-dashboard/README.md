@@ -26,6 +26,7 @@ my-dashboard/
   scripts/dashboard            # shim: exec "$(dirname "$0")/../toolkit/personal-dashboard/scripts/dashboard" "$@"
   .claude/settings.json        # hooks: "$CLAUDE_PROJECT_DIR"/toolkit/personal-dashboard/scripts/hooks/<hook>.sh
   .claude/skills/dashboard     # link or copy of toolkit/personal-dashboard/.claude/skills/dashboard
+  .claude/skills/email         # link or copy of toolkit/personal-dashboard/.claude/skills/email
   toolkit/                     # git submodule of personal-ai-toolkit
 ```
 

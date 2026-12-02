@@ -8,3 +8,4 @@
 | [0004](0004-static-page-with-inline-assets.md) | The page is static HTML with inline CSS and JavaScript | Accepted |
 | [0005](0005-list-panels-declared-in-configuration.md) | List panels are declared in the configuration | Accepted |
 | [0006](0006-program-fetches-weather-without-credentials.md) | The program fetches weather from a public service without credentials | Accepted |
+| [0007](0007-email-skill-archives-handled-panel-threads.md) | The email skill archives panel threads that no longer need the user | Accepted |
