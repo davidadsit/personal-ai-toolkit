@@ -83,6 +83,7 @@ eli = `Explain this like I'm 18. Simplify your language. Shorten your response.`
 foc = `Focus on what matters most here. What's the true signal? What's the true value? Boil your response down into the most important thing we need to focus on.`
 ref = `Rewrite your responses with reference points`
 rep = `Repeat the outstanding decisions, options, findings, etc`
+clp = `Copy that message to my clipboard: the text from your last response that I would paste somewhere, such as a draft or write-up. If there is no such text, copy the whole response.`
 
 ### Examples
 
