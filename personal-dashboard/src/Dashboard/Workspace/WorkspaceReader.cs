@@ -19,7 +19,8 @@ public sealed class WorkspaceReader(string root)
             FeedJson.ReadIfExists<OpenItemsFeed>(paths.OpenItems),
             ReadListPanels(settings.Panels),
             FeedJson.ReadIfExists<WeatherFeed>(paths.Weather),
-            ReadWorkspaceTheme(settings.Theme));
+            ReadWorkspaceTheme(settings.Theme),
+            ReadReport(settings.Report));
     }
 
     private string? ReadWorkspaceTheme(string name)
@@ -31,6 +32,30 @@ public sealed class WorkspaceReader(string root)
         var file = paths.Theme(name);
         return File.Exists(file) ? File.ReadAllText(file) : null;
     }
+
+    private Report? ReadReport(ReportSettings? report)
+    {
+        if (report is null)
+        {
+            return null;
+        }
+        var folder = paths.ReportFolder(report.Folder);
+        if (!Directory.Exists(folder))
+        {
+            return null;
+        }
+        var newest = Directory.EnumerateFiles(folder, "*.md")
+            .Where(file => ReportName.IsMatch(Path.GetFileName(file)))
+            .Order(StringComparer.Ordinal)
+            .LastOrDefault();
+        if (newest is null)
+        {
+            return null;
+        }
+        return new Report(Path.GetFileNameWithoutExtension(newest), report.Title, File.ReadAllText(newest));
+    }
+
+    private static readonly System.Text.RegularExpressions.Regex ReportName = new(@"^[A-Za-z0-9][A-Za-z0-9_.-]*\.md$");
 
     private IReadOnlyList<ListPanel> ReadListPanels(IReadOnlyList<ListPanelSettings> panels)
     {

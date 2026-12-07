@@ -9,6 +9,7 @@ A local page with a kanban board built from `projects/`, today's meetings, email
 - `scripts/dashboard serve` also serves it on `http://127.0.0.1:8771/` so emails can be archived from the page.
 - `/dashboard` in Claude Code refreshes meetings and emails.
 - Add a weather banner with `"weather"` in `dashboard.json`: up to 5 places with name, latitude and longitude, and `"conversionStrip": true` for a °C/°F strip. `scripts/dashboard weather` fetches it from Open-Meteo. See spec section 6.8.
+- Add a report bell with `"report"` in `dashboard.json`: a folder in the workspace and a title. The newest Markdown file there opens in a dialog from a pulsing bell, which you can snooze or dismiss until the next report. See spec section 6.9.
 - Add list panels, such as parcels on the way, under `"panels"` in `dashboard.json`: a feed name, a title, and instructions that tell `/dashboard` how to fill it. See spec section 6.7.
 - `scripts/install-scheduler.sh` installs a launchd agent that runs `/dashboard` every half hour from 8:00 to 17:30 on weekdays. Output goes to `dashboard/refresh.log`.
 

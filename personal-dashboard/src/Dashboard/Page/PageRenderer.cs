@@ -25,7 +25,7 @@ public static class PageRenderer
             <body data-reload-seconds="{settings.ReloadSeconds}">
             {WeatherBanner.Render(settings.Weather, content.Snapshot.Weather)}
             <main id="work">
-            <h1>Dashboard</h1>
+            <div class="title-row"><h1>Dashboard</h1>{ReportSection.Bell(content.Snapshot.Report)}</div>
             <p class="generated">Generated {generated} {Encode(settings.TimeZoneLabel)}. It reloads every {settings.ReloadSeconds} seconds.</p>
             {ProjectListSection.Render(content.Board)}
             {BoardSection.Render(content.Board)}
@@ -36,6 +36,7 @@ public static class PageRenderer
             {EmailsSection.Render(content.Snapshot.Emails)}
             {OpenItemsSection.Render(content.Snapshot.OpenItems, content.Board.Projects)}
             </aside>
+            {ReportSection.Dialog(content.Snapshot.Report)}
             <script>
             {PageAssets.Script}
             </script>

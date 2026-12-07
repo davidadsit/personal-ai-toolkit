@@ -86,6 +86,17 @@ Optional weather banner (section 6.8):
 - `places` lists 0 or more places. Only the first 5 are used, and the rest are ignored without an error.
 - `conversionStrip` shows the conversion strip. It defaults to false.
 
+Optional report bell (section 6.9):
+
+```json
+{
+  "report": { "folder": "dashboard/reminders", "title": "Weekly reminders" }
+}
+```
+
+- `folder` is a folder inside the workspace that receives a new Markdown report from time to time, such as a weekly review written by a scheduled job. A folder outside the workspace, or an absolute path, stops generation with an error.
+- `title` names the report on the bell and in the dialog. It defaults to "Report".
+
 ## 4. Inputs
 
 All dates are ISO (`YYYY-MM-DD`). All files are UTF-8.
@@ -197,6 +208,10 @@ Only `title` is required. `date` is `YYYY-MM-DD` and `time` is `HH:mm`. `statusL
 ```
 
 Written by `dashboard weather` (section 7). Temperatures are °F. `code` is the WMO weather code.
+
+### 4.9 Report: `<report folder>/<name>.md`
+
+The newest Markdown file in the configured folder, by file name in ordinal order, is the current report, so names such as `2026-12-07.md` sort by date. Only names matching `^[A-Za-z0-9][A-Za-z0-9_.-]*\.md$` count. The file name without `.md` identifies the report. A missing folder or an empty one shows no bell.
 
 Any feed file may be missing. The page then shows the empty state for that panel (section 6).
 
@@ -328,6 +343,18 @@ Each project takes one of the theme's 10 colours, cycled by its position in the 
 - **Conditions and pictures:** 0 Clear (sun), 1–2 Partly cloudy (sun behind a cloud), 3 Cloudy (cloud), 45 and 48 Fog (fog lines), 51–57 Drizzle (rain), 61–67 Rain (rain), 71–77 Snow (snow), 80–82 Showers (rain), 85–86 Snow showers (snow), 95–99 Thunderstorm (storm). Any other code shows no condition and no picture. Each picture is a stylized inline SVG scene that covers the place's block behind the text, drawn translucently over the temperature colour: a warm glow and rays, a glow with drifting clouds, layered clouds, fog bands, rain streaks under a cloud bank, falling snow under a cloud bank, or a dark sky with rain and a lightning bolt.
 - **Markers:** with the strip on, each place has a round dark marker with its first letter, on the line between the places and the strip, at its current temperature on the strip's scale. The scale runs from −42.5°C at the left edge to 42.5°C at the right, and colder or hotter temperatures sit at the edge. Hovering shows the place and temperature.
 
+### 6.9 Report bell
+
+- **Bell:** a round button with a bell icon beside the "Dashboard" heading, labelled "Open <title>, <name>". It is left out when there is no report.
+- **States, kept in the browser:**
+  - Not dismissed: the bell shows and pulses, with a glow and a small swing. With reduced motion, only the glow pulses.
+  - Dismissed: the bell is hidden until a newer report arrives. Dismissal is remembered in local storage by report name, in this browser only.
+- **Dialog:** clicking the bell opens a modal dialog over the page with the title and report name, the report as rendered Markdown, and two buttons:
+  - **Snooze** closes the dialog. The bell keeps pulsing. Escape does the same.
+  - **Dismiss** closes the dialog and hides the bell.
+- **Reload:** while the dialog is open, the automatic reload waits, so a long report can be read. A dialog that is open when a reload happens anyway opens again after it, for the rest of the browser session.
+- **Markdown:** `#` to `######` become headings two levels down (h3 to h6), because the dialog heading is h2. Lines starting with `- `, `* ` or `1. ` become list items, nested by 2 spaces of indent per level. Other consecutive lines join into paragraphs, and blank lines end them. Inline text follows section 6.6: only `` `code` `` and `**bold**` become markup.
+
 ## 7. Generator
 
 - **`dashboard`:** reads the workspace, computes lanes with today's date in the configured time zone, and writes `dashboard/index.html`. It creates `dashboard/` if missing.
@@ -417,6 +444,7 @@ These are recorded as ADRs in `docs/adr/`.
 - **List panels are declared in the configuration.** Panels that differ per person or employer are configuration, so the code stays generic.
 - **The program fetches weather itself.** Weather needs no credentials, so a command fetches it on a schedule without using Claude, and the page stays static.
 - **The email skill archives panel threads that no longer need the user.** The panel stays current without clicking Archive, and every such archive is reported.
+- **A report's dismissal is kept in the browser.** The page stays static and the server needs no new request, at the cost of the bell showing again in another browser.
 
 ## 11. Acceptance checks
 
@@ -448,3 +476,5 @@ Each check becomes a test. Dates assume today is Wednesday 2026-11-18 unless sta
 24. A row whose `icon` has a saved image shows it inline as a data URI before the title. A missing image or an icon name that isn't a domain shows no icon and reads no file.
 25. Weather: only the first 5 configured places are fetched, the request asks Open-Meteo for °F in the configured time zone, and a failed request keeps the previous feed.
 26. The weather banner shows each place as "**Name** 41°F Clear · H 48° L 29°" coloured by temperature, and "Weather: no data yet. Run /dashboard." without a feed. With the strip on, it shows 17 cells from "−40°C / −40°F" to "40°C / 104°F", and a marker per place: 41°F sits at 55.9% and −76°F at 0%. A known weather code adds its picture, and an unknown one adds none. With no places and the strip off, there is no banner.
+27. With a report folder holding `2026-11-30.md` and `2026-12-07.md`, the bell names 2026-12-07 and the dialog renders that file. With no report setting, no folder or no Markdown file, there is no bell. A report folder outside the workspace stops generation with an error.
+28. Report Markdown: headings move down two levels, nested `- ` lines become nested lists, `1. ` lines become an ordered list, consecutive lines join into a paragraph, and HTML is encoded with only `` `code` `` and `**bold**` as markup.

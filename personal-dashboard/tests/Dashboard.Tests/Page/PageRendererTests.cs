@@ -600,4 +600,21 @@ public class PageRendererTests
     {
         Assert.Matches(@"--project-saturation-\d: 0\.\d+;", Render(theme: "autumn"));
     }
+
+    [Fact]
+    public void Report_puts_the_bell_beside_the_title_and_the_dialog_after_the_panels()
+    {
+        var snapshot = new WorkspaceSnapshot(new DashboardSettings(), [], null, null, null, [], null, null, new Report("2026-12-07", "Weekly reminders", "# Hi"));
+        var page = PageRenderer.Render(new PageContent(snapshot, Builder.Build([], Today), GeneratedAt));
+
+        Assert.Contains("<div class=\"title-row\"><h1>Dashboard</h1>", page);
+        Assert.True(page.IndexOf("id=\"report-bell\"", StringComparison.Ordinal) < page.IndexOf("<aside id=\"panels\">", StringComparison.Ordinal));
+        Assert.True(page.IndexOf("</aside>", StringComparison.Ordinal) < page.IndexOf("<dialog id=\"report\"", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Page_without_a_report_has_no_bell()
+    {
+        Assert.DoesNotContain("id=\"report-bell\"", Render());
+    }
 }

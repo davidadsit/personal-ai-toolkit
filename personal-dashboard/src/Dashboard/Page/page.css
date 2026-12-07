@@ -25,6 +25,40 @@ body {
 .weather { display: flex; }
 .weather-place { flex: 1 1 0; min-width: 0; padding: 8px 16px; background-repeat: no-repeat; background-position: center; background-size: cover; font-size: 17px; text-align: center; color: #1f2620; font-variant-numeric: tabular-nums; }
 h1 { font-family: var(--heading-font); font-size: 24px; margin: 0; }
+.title-row { display: flex; align-items: center; gap: 10px; }
+#report-bell {
+  display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0;
+  border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--accent); cursor: pointer;
+}
+#report-bell:hover, #report-bell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#report-bell.pulsing { animation: bell-glow 1.6s ease-in-out infinite; }
+#report-bell.pulsing svg { animation: bell-ring 1.6s ease-in-out infinite; transform-origin: 50% 10%; }
+@keyframes bell-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+  50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
+}
+@keyframes bell-ring { 0%, 50%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-14deg); } }
+@media (prefers-reduced-motion: reduce) { #report-bell.pulsing svg { animation: none; } }
+#report {
+  width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 64px); padding: 0;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text);
+  display: flex; flex-direction: column;
+}
+#report:not([open]) { display: none; }
+#report::backdrop { background: rgba(0, 0, 0, 0.45); }
+.report-header { padding: 16px 20px 8px; border-bottom: 1px solid var(--border); }
+.report-header h2 { font-family: var(--heading-font); font-size: 18px; margin: 0; }
+.report-body { padding: 8px 20px 12px; overflow: auto; }
+.report-body h3, .report-body h4, .report-body h5, .report-body h6 { margin: 14px 0 6px; }
+.report-body h3 { font-size: 17px; }
+.report-body h4 { font-size: 15px; }
+.report-body p { margin: 6px 0; }
+.report-body ul { list-style: disc; padding-left: 20px; margin: 4px 0; }
+.report-body ol { padding-left: 22px; margin: 4px 0; }
+.report-body li { margin: 3px 0; }
+.report-actions { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--border); }
+.report-actions button { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+#report-dismiss { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
 .generated { color: var(--muted); margin: 4px 0 16px; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }

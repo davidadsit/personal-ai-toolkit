@@ -179,4 +179,38 @@ public sealed class WorkspaceReaderTests : IDisposable
 
         Assert.Contains("dashboard.json", error.Message);
     }
+
+    [Fact]
+    public void Report_is_the_newest_markdown_file_in_the_configured_folder()
+    {
+        WriteFile("dashboard.json", """{ "report": { "folder": "dashboard/reminders", "title": "Weekly reminders" } }""");
+        WriteFile("dashboard/reminders/2026-11-30.md", "old");
+        WriteFile("dashboard/reminders/2026-12-07.md", "# New");
+        WriteFile("dashboard/reminders/notes.txt", "ignored");
+
+        var report = new WorkspaceReader(root).Read().Report;
+
+        Assert.Equal(new Report("2026-12-07", "Weekly reminders", "# New"), report);
+    }
+
+    [Fact]
+    public void Report_is_absent_without_configuration_a_folder_or_a_file()
+    {
+        Assert.Null(new WorkspaceReader(root).Read().Report);
+        WriteFile("dashboard.json", """{ "report": { "folder": "dashboard/reminders" } }""");
+        Assert.Null(new WorkspaceReader(root).Read().Report);
+        Directory.CreateDirectory(Path.Combine(root, "dashboard", "reminders"));
+        Assert.Null(new WorkspaceReader(root).Read().Report);
+    }
+
+    [Theory]
+    [InlineData("../elsewhere")]
+    [InlineData("/tmp")]
+    public void Report_folder_outside_the_workspace_stops_generation(string folder)
+    {
+        WriteFile("dashboard.json", $$"""{ "report": { "folder": "{{folder}}" } }""");
+
+        var error = Assert.Throws<InvalidOperationException>(() => new WorkspaceReader(root).Read());
+        Assert.Contains("must be a folder inside the workspace", error.Message);
+    }
 }

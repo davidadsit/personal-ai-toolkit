@@ -17,5 +17,15 @@ public sealed class WorkspacePaths(string root)
     public string ArchiveQueue => Path.Combine(Output, "archive-queue.json");
     public string ArchiveQueueLock => Path.Combine(Output, "archive-queue.lock");
     public string ServerPid => Path.Combine(Output, "server.pid");
+    public string ReportFolder(string folder)
+    {
+        var full = Path.GetFullPath(Path.Combine(root, folder));
+        var rootWithSeparator = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        if (Path.IsPathRooted(folder) || !full.StartsWith(rootWithSeparator, StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException($"The report folder '{folder}' must be a folder inside the workspace.");
+        }
+        return full;
+    }
     public string Theme(string name) => Path.Combine(root, "themes", name + ".css");
 }

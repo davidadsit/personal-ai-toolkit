@@ -144,6 +144,35 @@
     }
   }
 
+  const bell = document.getElementById("report-bell");
+  const reportDialog = document.getElementById("report");
+
+  function applyReport() {
+    if (!bell) return;
+    const dismissed = local.get("report-dismissed") === bell.dataset.report;
+    bell.hidden = dismissed;
+    bell.classList.toggle("pulsing", !dismissed);
+    if (!dismissed && session.get("report-open") === bell.dataset.report && !reportDialog.open) reportDialog.showModal();
+  }
+
+  function closeReport(dismiss) {
+    if (dismiss) local.set("report-dismissed", bell.dataset.report);
+    session.set("report-open", "");
+    if (reportDialog.open) reportDialog.close();
+    applyReport();
+    bell.focus();
+  }
+
+  if (bell) {
+    bell.addEventListener("click", () => {
+      session.set("report-open", bell.dataset.report);
+      reportDialog.showModal();
+    });
+    document.getElementById("report-snooze").addEventListener("click", () => closeReport(false));
+    document.getElementById("report-dismiss").addEventListener("click", () => closeReport(true));
+    reportDialog.addEventListener("cancel", (event) => { event.preventDefault(); closeReport(false); });
+  }
+
   document.addEventListener("click", (event) => {
     const target = event.target;
     const project = target.closest(".project");
@@ -173,7 +202,14 @@
   restoreCompleted();
   applyAddressed();
   tickMeetings();
+  applyReport();
   restoreScroll();
   setInterval(tickMeetings, 1000);
-  setTimeout(() => { saveScroll(); location.reload(); }, Number(body.dataset.reloadSeconds) * 1000);
+  const reloadMs = Number(body.dataset.reloadSeconds) * 1000;
+  function reload() {
+    if (reportDialog && reportDialog.open) { setTimeout(reload, reloadMs); return; }
+    saveScroll();
+    location.reload();
+  }
+  setTimeout(reload, reloadMs);
 })();
