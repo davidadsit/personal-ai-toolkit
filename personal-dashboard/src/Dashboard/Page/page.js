@@ -206,10 +206,25 @@
   restoreScroll();
   setInterval(tickMeetings, 1000);
   const reloadMs = Number(body.dataset.reloadSeconds) * 1000;
-  function reload() {
-    if (reportDialog && reportDialog.open) { setTimeout(reload, reloadMs); return; }
+
+  async function pageWasRegenerated() {
+    if (location.protocol === "file:") return true;
+    try {
+      const response = await fetch(location.pathname, { cache: "no-store" });
+      if (!response.ok) return false;
+      const fetched = new DOMParser().parseFromString(await response.text(), "text/html");
+      const generated = fetched.body.dataset.generated;
+      return generated !== undefined && generated !== body.dataset.generated;
+    } catch {
+      return false;
+    }
+  }
+
+  async function reloadWhenRegenerated() {
+    const reportOpen = reportDialog && reportDialog.open;
+    if (reportOpen || !(await pageWasRegenerated())) { setTimeout(reloadWhenRegenerated, reloadMs); return; }
     saveScroll();
     location.reload();
   }
-  setTimeout(reload, reloadMs);
+  setTimeout(reloadWhenRegenerated, reloadMs);
 })();

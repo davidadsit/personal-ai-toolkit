@@ -22,11 +22,11 @@ public static class PageRenderer
             {PageAssets.Styles}
             </style>
             </head>
-            <body data-reload-seconds="{settings.ReloadSeconds}">
+            <body data-reload-seconds="{settings.ReloadSeconds}" data-generated="{content.GeneratedAt.ToString("O", CultureInfo.InvariantCulture)}">
             {WeatherBanner.Render(settings.Weather, content.Snapshot.Weather)}
             <main id="work">
             <div class="title-row"><h1>Dashboard</h1>{ReportSection.Bell(content.Snapshot.Report)}</div>
-            <p class="generated">Generated {generated} {Encode(settings.TimeZoneLabel)}. It reloads every {settings.ReloadSeconds} seconds.</p>
+            <p class="generated">Generated {generated} {Encode(settings.TimeZoneLabel)}. It checks for updates every {settings.ReloadSeconds} seconds.</p>
             {ProjectListSection.Render(content.Board)}
             {BoardSection.Render(content.Board)}
             </main>

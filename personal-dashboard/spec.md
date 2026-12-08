@@ -254,7 +254,7 @@ Each project takes one of the theme's 10 colours, cycled by its position in the 
 - Light and dark colour schemes follow the system setting.
 - Style: a light grey page. The board lanes are darker grey rounded panels. Each right-hand panel is a white rounded card. Section and lane headings are small uppercase labels with letter spacing, and counts sit in round pills. The selected "All" button is solid accent colour. Each email's ✓ is a round button on the right.
 - Tab icon: an inline SVG data URI showing a kanban board, navy with white cards and one gold card in the last column. It is the same in every theme.
-- Header: "Dashboard", then "Generated YYYY-MM-DD h:mm AM MT. It reloads every 15 seconds." using the configured label and interval.
+- Header: "Dashboard", then "Generated YYYY-MM-DD h:mm AM MT. It checks for updates every 15 seconds." using the configured label and interval.
 
 ### 6.2 Projects and board
 
@@ -313,7 +313,8 @@ Each project takes one of the theme's 10 colours, cycled by its position in the 
 
 ### 6.6 Reload and safety
 
-- The page reloads itself every `reloadSeconds`. It restores the scroll position of the work area, the panels and the window, kept in session storage.
+- The page carries its exact generation time in `data-generated` on the body. Every `reloadSeconds`, a page served by the server fetches itself in the background and reloads only when that time has changed, so an unchanged page never flickers. A failed fetch keeps the current page and tries again. A page opened from a file can't fetch itself, so it reloads every `reloadSeconds`.
+- After a reload, the page restores the scroll position of the work area, the panels and the window, kept in session storage.
 - All text from inputs is HTML-encoded before inline Markdown is applied. Only `` `code` `` and `**bold**` become markup.
 - Browser storage access is wrapped so a blocked or empty store doesn't break the page.
 
@@ -478,3 +479,4 @@ Each check becomes a test. Dates assume today is Wednesday 2026-11-18 unless sta
 26. The weather banner shows each place as "**Name** 41°F Clear · H 48° L 29°" coloured by temperature, and "Weather: no data yet. Run /dashboard." without a feed. With the strip on, it shows 17 cells from "−40°C / −40°F" to "40°C / 104°F", and a marker per place: 41°F sits at 55.9% and −76°F at 0%. A known weather code adds its picture, and an unknown one adds none. With no places and the strip off, there is no banner.
 27. With a report folder holding `2026-11-30.md` and `2026-12-07.md`, the bell names 2026-12-07 and the dialog renders that file. With no report setting, no folder or no Markdown file, there is no bell. A report folder outside the workspace stops generation with an error.
 28. Report Markdown: headings move down two levels, nested `- ` lines become nested lists, `1. ` lines become an ordered list, consecutive lines join into a paragraph, and HTML is encoded with only `` `code` `` and `**bold**` as markup.
+29. A page generated at 2026-11-18 8:05 AM MT carries `data-generated="2026-11-18T08:05:00.0000000-07:00"` on the body, and its header reads "It checks for updates every 15 seconds."

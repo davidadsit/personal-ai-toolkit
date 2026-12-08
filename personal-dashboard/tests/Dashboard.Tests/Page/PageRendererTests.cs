@@ -235,9 +235,15 @@ public class PageRendererTests
     }
 
     [Fact]
-    public void Header_shows_generation_time_and_reload_interval()
+    public void Header_shows_generation_time_and_update_check_interval()
     {
-        Assert.Contains("Generated 2026-11-18 8:05 AM MT. It reloads every 15 seconds.", Render());
+        Assert.Contains("Generated 2026-11-18 8:05 AM MT. It checks for updates every 15 seconds.", Render());
+    }
+
+    [Fact]
+    public void Page_carries_its_exact_generation_time_so_the_script_can_tell_a_regenerated_page()
+    {
+        Assert.Contains("data-generated=\"2026-11-18T08:05:00.0000000-07:00\"", Render());
     }
 
     [Fact]
