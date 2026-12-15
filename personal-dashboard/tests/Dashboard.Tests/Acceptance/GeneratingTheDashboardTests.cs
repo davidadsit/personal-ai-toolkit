@@ -84,6 +84,15 @@ public sealed class GeneratingTheDashboardTests : IDisposable
     }
 
     [Fact]
+    public void A_list_panel_counted_by_status_shows_a_count_per_label_from_the_configuration()
+    {
+        WriteFile("dashboard.json", """{ "timeZone": "America/Denver", "panels": [ { "feed": "parcels", "title": "Parcels", "countByStatus": ["Ordered", "Shipped"] } ] }""");
+        WriteFile("dashboard/parcels.json", """{ "refreshed": "2026-11-18 08:00", "rows": [ { "title": "Paint rollers", "status": "Hardware · Ordered" }, { "title": "Garden hose", "status": "Ordered" } ] }""");
+
+        Assert.Contains("Parcels <span class=\"panel-count\">(Ordered 2 &#183; Shipped 0)</span>", GeneratePage());
+    }
+
+    [Fact]
     public void A_declared_list_panel_shows_its_rows_by_date_between_meetings_and_emails()
     {
         WriteFile("dashboard.json", """{ "timeZone": "America/Denver", "panels": [ { "feed": "parcels", "title": "Parcels", "instructions": "Find shipping mail." } ] }""");
@@ -91,7 +100,7 @@ public sealed class GeneratingTheDashboardTests : IDisposable
 
         var page = GeneratePage();
 
-        var parcels = page.IndexOf("<h2 class=\"label\">Parcels</h2>", StringComparison.Ordinal);
+        var parcels = page.IndexOf("<h2 class=\"label\">Parcels <span class=\"panel-count\">(2)</span></h2>", StringComparison.Ordinal);
         Assert.InRange(parcels, page.IndexOf("Meetings today", StringComparison.Ordinal), page.IndexOf("Emails to address", StringComparison.Ordinal));
         Assert.True(page.IndexOf("Garden hose", StringComparison.Ordinal) < page.IndexOf("Paint rollers", StringComparison.Ordinal));
         Assert.Contains("<h3 class=\"row-date\">Wed 11/18</h3>", page);

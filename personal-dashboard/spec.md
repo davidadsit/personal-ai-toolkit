@@ -64,13 +64,14 @@ Optional list panels (section 6.7):
 
 ```json
 {
-  "panels": [ { "feed": "parcels", "title": "Parcels", "instructions": "How /dashboard fills this panel." } ]
+  "panels": [ { "feed": "parcels", "title": "Parcels", "instructions": "How /dashboard fills this panel.", "countByStatus": ["Ordered", "Shipped"] } ]
 }
 ```
 
 - `feed` names the panel's feed file, `dashboard/<feed>.json`. It must match `^[a-z][a-z0-9-]*$`, must not be `meetings`, `emails`, `open-items` or `archive-queue`, and must be unique. Otherwise generation stops with an error that names the feed.
 - `title` is the panel heading.
 - `instructions` tell the skill how to fill the feed (section 9.1). The generator ignores them.
+- `countByStatus` is optional. When set, the heading counts rows per label instead of in total (section 6.7).
 
 Optional weather banner (section 6.8):
 
@@ -272,7 +273,7 @@ Each project takes one of the theme's 10 colours, cycled by its position in the 
 
 ### 6.3 Meetings today
 
-- **Heading:** "Meetings today", with an "Open calendar" link to the configured calendar URL that opens a new tab.
+- **Heading:** "Meetings today", then the count of meetings still to come in parentheses when the feed is today's, with an "Open calendar" link to the configured calendar URL that opens a new tab.
 - **States:**
   - The meetings file is missing: "No data yet. Run /dashboard."
   - The file exists: "Refreshed YYYY-MM-DD h:mm AM" under the heading, in every state below.
@@ -289,6 +290,7 @@ Each project takes one of the theme's 10 colours, cycled by its position in the 
 
 ### 6.4 Emails to address
 
+- **Heading:** "Emails to address", then the count of emails not hidden in parentheses when the feed exists.
 - **States:**
   - The emails file is missing: "No data yet. Run /dashboard."
   - The file exists: "Refreshed YYYY-MM-DD h:mm AM" under the heading.
@@ -305,7 +307,7 @@ Each project takes one of the theme's 10 colours, cycled by its position in the 
 
 ### 6.5 Open items
 
-- **Heading:** "Open items".
+- **Heading:** "Open items", then the count of items shown in parentheses when the feed exists. Filtering by project updates the count.
 - **Each item, sorted by raised date, oldest first:** the code in bold, the kind in small capitals, the text with inline Markdown, and "Raised YYYY-MM-DD".
   - When the item has a `project`, such as `"P1"`, a small block next to the raised date shows that project's full title, tinted in the project's colour. If no project has that number, the block shows the number alone.
   - When the item has a `folder`, the name of the folder it came from, such as `"kitchen"`, a second small outlined block shows it after the project.
@@ -321,7 +323,7 @@ Each project takes one of the theme's 10 colours, cycled by its position in the 
 ### 6.7 List panels
 
 - **Placement:** between Meetings today and Emails to address, in the order they are declared.
-- **Heading:** the panel's `title`.
+- **Heading:** the panel's `title`, then the row count in parentheses when the feed exists. With `countByStatus`, the parentheses hold each label and its count in the configured order, joined with " · ", such as "(Culture 2 · Design 0 · Coding 1)". A row counts for a label when the last " · " part of its status, or the whole status, matches the label, ignoring case. Rows matching no label add "Other N" at the end.
 - **States:**
   - The feed file is missing: "No data yet. Run /dashboard."
   - The file exists: "Refreshed YYYY-MM-DD h:mm AM" under the heading.
@@ -480,3 +482,4 @@ Each check becomes a test. Dates assume today is Wednesday 2026-11-18 unless sta
 27. With a report folder holding `2026-11-30.md` and `2026-12-07.md`, the bell names 2026-12-07 and the dialog renders that file. With no report setting, no folder or no Markdown file, there is no bell. A report folder outside the workspace stops generation with an error.
 28. Report Markdown: headings move down two levels, nested `- ` lines become nested lists, `1. ` lines become an ordered list, consecutive lines join into a paragraph, and HTML is encoded with only `` `code` `` and `**bold**` as markup.
 29. A page generated at 2026-11-18 8:05 AM MT carries `data-generated="2026-11-18T08:05:00.0000000-07:00"` on the body, and its header reads "It checks for updates every 15 seconds."
+30. Panel counts: two meetings today show "Meetings today (2)" before the calendar link, and yesterday's feed shows no count. One email shows "Emails to address (1)" and one open item "Open items (1)". A list panel with two rows shows "(2)", and one without a feed shows no count. With `countByStatus` set to Ordered, Shipped and Delivered, rows with statuses "Garden · Shipped", "shipped", "Garden · Ordered" and "Lost" show "(Ordered 1 · Shipped 2 · Delivered 0 · Other 1)".

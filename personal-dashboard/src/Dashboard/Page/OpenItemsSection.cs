@@ -8,7 +8,7 @@ public static class OpenItemsSection
 {
     public static string Render(OpenItemsFeed? feed, IReadOnlyList<Project> projects) => $"""
         <section id="open-items">
-        <h2 class="label">Open items</h2>
+        <h2 class="label">Open items{(feed is null ? "" : PanelCount.Render(feed.Items.Count))}</h2>
         {Body(feed, projects)}
         </section>
         """;

@@ -430,6 +430,71 @@ public class PageRendererTests
         Assert.Contains("Nothing open.", Section(Render(), "open-items"));
     }
 
+    [Fact]
+    public void List_panel_heading_shows_its_row_count()
+    {
+        var panel = RenderParcels(new ListPanelRow("Hose"), new ListPanelRow("Rake"));
+
+        Assert.Contains("<h2 class=\"label\">Parcels <span class=\"panel-count\">(2)</span></h2>", panel);
+    }
+
+    [Fact]
+    public void List_panel_without_a_feed_shows_no_count()
+    {
+        var page = Render(listPanels: [new ListPanel(new ListPanelSettings("parcels", "Parcels"), null, new Dictionary<string, string>())]);
+
+        Assert.DoesNotContain("panel-count", Section(page, "panel-parcels"));
+    }
+
+    [Fact]
+    public void List_panel_counted_by_status_shows_each_label_in_order_with_zeros_and_other()
+    {
+        var settings = new ListPanelSettings("parcels", "Parcels", CountByStatus: ["Ordered", "Shipped", "Delivered"]);
+        var feed = new ListPanelFeed("x", [
+            new ListPanelRow("Hose", Status: "Garden · Shipped"),
+            new ListPanelRow("Rake", Status: "shipped"),
+            new ListPanelRow("Seeds", Status: "Garden · Ordered"),
+            new ListPanelRow("Gloves", Status: "Lost"),
+        ]);
+
+        var panel = Section(Render(listPanels: [new ListPanel(settings, feed, new Dictionary<string, string>())]), "panel-parcels");
+
+        Assert.Contains("<span class=\"panel-count\">(Ordered 1 &#183; Shipped 2 &#183; Delivered 0 &#183; Other 1)</span>", panel);
+    }
+
+    [Fact]
+    public void Meetings_heading_shows_todays_count_before_the_calendar_link()
+    {
+        var feed = new MeetingsFeed(Today, "x", [new Meeting("09:00", "09:30", "Planning", false, ""), new Meeting("13:00", "13:30", "Lunch", false, "")]);
+
+        Assert.Contains("<h2 class=\"label\"><span>Meetings today <span class=\"panel-count\">(2)</span></span> <a href", Section(Render(meetings: feed), "meetings"));
+    }
+
+    [Fact]
+    public void Meetings_heading_shows_no_count_when_not_refreshed_today()
+    {
+        var feed = new MeetingsFeed(Today.AddDays(-1), "x", [new Meeting("09:00", "09:30", "Planning", false, "")]);
+
+        Assert.DoesNotContain("panel-count", Section(Render(meetings: feed), "meetings"));
+    }
+
+    [Fact]
+    public void Emails_heading_shows_the_email_count()
+    {
+        var feed = new EmailsFeed("x", [new Email("Alex", "Quote", "2026-11-16", "Approve", "", "")]);
+
+        Assert.Contains("Emails to address <span class=\"panel-count\">(1)</span>", Section(Render(emails: feed), "emails"));
+    }
+
+    [Fact]
+    public void Open_items_heading_shows_the_item_count_and_none_without_a_feed()
+    {
+        var feed = new OpenItemsFeed([new OpenItem("Q1", "question", "Gas?", new DateOnly(2026, 11, 15))]);
+
+        Assert.Contains("Open items <span class=\"panel-count\">(1)</span>", Section(Render(openItems: feed), "open-items"));
+        Assert.DoesNotContain("panel-count", Section(Render(), "open-items"));
+    }
+
     [Theory]
     [InlineData("default")]
     [InlineData("autumn")]

@@ -23,6 +23,11 @@
     panels.scrollTop = saved.panels;
   }
 
+  function setPanelCount(sectionId, count) {
+    const label = document.querySelector("#" + sectionId + " .panel-count");
+    if (label) label.textContent = "(" + count + ")";
+  }
+
   function selectedProject() {
     const match = location.hash.match(/^#p=(\d+)$/);
     return match ? match[1] : null;
@@ -54,6 +59,7 @@
       if (!item.hidden) visible++;
     });
     document.getElementById("no-open-items-for-project").hidden = visible > 0;
+    setPanelCount("open-items", visible);
   }
 
   function select(project) {
@@ -105,6 +111,7 @@
       if (imminent) flashOnce(meeting.dataset.id);
     });
     document.getElementById("no-more-meetings").hidden = remaining > 0;
+    setPanelCount("meetings", remaining);
   }
 
   const addressedKeys = () => new Set(readJson(local.get("addressed"), []));
@@ -119,6 +126,7 @@
       if (!email.hidden) visible++;
     });
     document.getElementById("nothing-else").hidden = visible > 0;
+    setPanelCount("emails", visible);
   }
 
   function markAddressed(email) {

@@ -11,7 +11,7 @@ public static class EmailsSection
 
     public static string Render(EmailsFeed? feed) => $"""
         <section id="emails">
-        <h2 class="label">Emails to address</h2>
+        <h2 class="label">Emails to address{(feed is null ? "" : PanelCount.Render(feed.Emails.Count))}</h2>
         {Body(feed)}
         </section>
         """;

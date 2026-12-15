@@ -8,10 +8,13 @@ public static class MeetingsSection
 {
     public static string Render(MeetingsFeed? feed, DashboardSettings settings, DateOnly today) => $"""
         <section id="meetings">
-        <h2 class="label">Meetings today <a href="{Encode(settings.CalendarUrl)}" target="_blank" rel="noopener">Open calendar</a></h2>
+        <h2 class="label"><span>Meetings today{Count(feed, today)}</span> <a href="{Encode(settings.CalendarUrl)}" target="_blank" rel="noopener">Open calendar</a></h2>
         {Body(feed, settings.TimeZoneInfo, today)}
         </section>
         """;
+
+    private static string Count(MeetingsFeed? feed, DateOnly today) =>
+        feed is not null && feed.Date == today ? PanelCount.Render(feed.Meetings.Count) : "";
 
     private static string Body(MeetingsFeed? feed, TimeZoneInfo timeZone, DateOnly today)
     {

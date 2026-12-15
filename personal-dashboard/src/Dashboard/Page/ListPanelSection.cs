@@ -11,10 +11,41 @@ public static class ListPanelSection
 
     public static string Render(ListPanel panel) => $"""
         <section id="panel-{Encode(panel.Settings.Feed)}" class="list-panel">
-        <h2 class="label">{Encode(panel.Settings.Title ?? "")}</h2>
+        <h2 class="label">{Encode(panel.Settings.Title ?? "")}{Count(panel)}</h2>
         {Body(panel)}
         </section>
         """;
+
+    private const string StatusSeparator = " · ";
+
+    private static string Count(ListPanel panel)
+    {
+        if (panel.Feed is null)
+        {
+            return "";
+        }
+        var rows = panel.Feed.Rows ?? [];
+        var labels = panel.Settings.CountByStatus;
+        if (labels is null || labels.Count == 0)
+        {
+            return PanelCount.Render(rows.Count);
+        }
+        var stages = rows.Select(row => StatusStage(row.Status)).ToList();
+        var counts = labels.Select(label => $"{label} {stages.Count(stage => string.Equals(stage, label, StringComparison.OrdinalIgnoreCase))}").ToList();
+        var other = stages.Count(stage => !labels.Contains(stage, StringComparer.OrdinalIgnoreCase));
+        if (other > 0)
+        {
+            counts.Add($"Other {other}");
+        }
+        return PanelCount.Render(string.Join(StatusSeparator, counts));
+    }
+
+    private static string StatusStage(string? status)
+    {
+        var text = status ?? "";
+        var at = text.LastIndexOf(StatusSeparator, StringComparison.Ordinal);
+        return (at < 0 ? text : text[(at + StatusSeparator.Length)..]).Trim();
+    }
 
     private static string Body(ListPanel panel)
     {
