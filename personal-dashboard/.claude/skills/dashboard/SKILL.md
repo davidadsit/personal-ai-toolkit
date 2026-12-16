@@ -19,8 +19,10 @@ Calendar is read-only. Never send email. Change Gmail only as a step says. The o
 
 ```json
 { "date": "YYYY-MM-DD", "refreshed": "YYYY-MM-DD HH:mm",
-  "meetings": [ { "start": "HH:mm", "end": "HH:mm", "title": "…", "critical": false, "reason": "" } ] }
+  "meetings": [ { "start": "HH:mm", "end": "HH:mm", "title": "…", "critical": false, "reason": "", "link": "" } ] }
 ```
+
+Set `link` to the event's video meeting link: its conference data entry point, or failing that a Google Meet, Zoom or Teams `https://` URL in its location or description. Leave it empty when there is none.
 
 Leave out all-day events. If the Calendar connector isn't signed in, don't write the file, and say so.
 

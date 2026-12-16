@@ -6,6 +6,9 @@ namespace PersonalDashboard.Page;
 
 public static class MeetingsSection
 {
+    private const string LinkPrefix = "https://";
+    private const string VideoIcon = """<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17 10.5V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-3.5l4 4v-11l-4 4Z"/></svg>""";
+
     public static string Render(MeetingsFeed? feed, DashboardSettings settings, DateOnly today) => $"""
         <section id="meetings">
         <h2 class="label"><span>Meetings today{Count(feed, today)}</span> <a href="{Encode(settings.CalendarUrl)}" target="_blank" rel="noopener">Open calendar</a></h2>
@@ -43,6 +46,11 @@ public static class MeetingsSection
         var critical = meeting.Critical
             ? $"""<span class="badge">Critical</span><div class="reason">{Encode(meeting.Reason)}</div>"""
             : "";
-        return $"""<li class="meeting{(meeting.Critical ? " critical" : "")}" data-id="{id}" data-start="{start}" data-end="{end}"><span class="time">{MeetingTime.ToDisplay(meeting.Start)}–{MeetingTime.ToDisplay(meeting.End)}</span> {Encode(meeting.Title)}{critical}</li>""";
+        return $"""<li class="meeting{(meeting.Critical ? " critical" : "")}" data-id="{id}" data-start="{start}" data-end="{end}"><span class="time">{MeetingTime.ToDisplay(meeting.Start)}–{MeetingTime.ToDisplay(meeting.End)}</span> {Encode(meeting.Title)}{Join(meeting.Link)}{critical}</li>""";
     }
+
+    private static string Join(string link) =>
+        link.StartsWith(LinkPrefix, StringComparison.Ordinal)
+            ? $""" <a class="join" href="{Encode(link)}" target="_blank" rel="noopener" title="Join video meeting" aria-label="Join video meeting">{VideoIcon}</a>"""
+            : "";
 }

@@ -154,11 +154,11 @@ Pattern: `^- \[(?<mark>[ xX])\] (?:(?<id>P\d+\.\d+)\. )?(?<text>.*?)(?: \(done (
 ```json
 { "date": "2026-11-17", "refreshed": "2026-11-17 08:05",
   "meetings": [
-    { "start": "09:00", "end": "09:30", "title": "Planning", "critical": true, "reason": "I run this meeting" },
+    { "start": "09:00", "end": "09:30", "title": "Planning", "critical": true, "reason": "I run this meeting", "link": "https://meet.google.com/abc-defg-hij" },
     { "start": "13:00", "end": "13:30", "title": "Lunch and learn", "critical": false, "reason": "" } ] }
 ```
 
-Times are local, in the configured time zone, as `HH:mm`, in start order. `refreshed` is `YYYY-MM-DD HH:mm`.
+Times are local, in the configured time zone, as `HH:mm`, in start order. `refreshed` is `YYYY-MM-DD HH:mm`. `link` is optional: the event's video meeting link (Google Meet, Zoom, Teams or another), or empty when it has none.
 
 ### 4.4 Emails: `dashboard/emails.json`
 
@@ -280,6 +280,7 @@ Each project takes one of the theme's 10 colours, cycled by its position in the 
   - The file's date isn't today: "Not refreshed today. Run /dashboard."
   - No meetings: "No meetings today."
 - **Each meeting:** "h:mm AM–h:mm PM" and the title.
+  - **Video link:** when the meeting has a `link` that starts with `https://`, a video camera icon after the title links to it and opens a new tab. Any other link shows no icon.
   - **Critical meetings:** a highlighted background, a "Critical" badge and the reason.
 - **Timing, checked every second in the browser:**
   - A meeting disappears once its end time passes.
@@ -386,6 +387,7 @@ The server never contacts Gmail itself. Archiving happens in Claude (section 9).
 Steps:
 1. **Meetings:**
    - Read today's events from Google Calendar and leave out declined events.
+   - Take each event's video meeting link from its conference data, or failing that from a Meet, Zoom or Teams URL in its location or description.
    - Mark a meeting critical, with a one-line reason, when it matches the configured rules. For example: a 1:1 with someone on the key people list, a meeting the user organizes, or a meeting where a decision or deliverable of theirs is due.
    - Write the whole day to `meetings.json`. If the calendar connector isn't signed in, don't write the file, and say so.
 2. **Emails:** follow the `/email` skill (section 9.2), without its regenerate step.
@@ -466,7 +468,7 @@ Each check becomes a test. Dates assume today is Wednesday 2026-11-18 unless sta
 11. Business days: from Friday 2026-11-13 to Monday 2026-11-16 is 1.
 12. Projects sort with dated ones first, by date, then undated in table order. Colours follow table order.
 13. Two projects with an identical step in the same lane render one card, with both titles and both IDs, and filtering by either shows it.
-14. A missing feed file renders that panel's "No data yet" state. A meetings file dated yesterday renders "Not refreshed today".
+14. A missing feed file renders that panel's "No data yet" state. A meetings file dated yesterday renders "Not refreshed today". A meeting with an `https://` link shows a video icon linking to it in a new tab, and one with no link or another scheme shows none.
 15. Meeting times convert correctly across a daylight saving change.
 16. An email with a Gmail link renders a link, and one without renders plain text. An email without a thread has no Archive button.
 17. Open items render oldest first, with `` `code` `` and `**bold**` as markup and all other HTML encoded.

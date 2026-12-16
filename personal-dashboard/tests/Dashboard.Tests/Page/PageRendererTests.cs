@@ -350,6 +350,27 @@ public class PageRendererTests
     }
 
     [Fact]
+    public void Meeting_with_a_video_link_shows_a_join_icon_that_opens_a_new_tab()
+    {
+        var feed = new MeetingsFeed(Today, "x", [new Meeting("09:00", "09:30", "Planning", false, "", "https://meet.google.com/abc-defg-hij")]);
+
+        var meetings = Section(Render(meetings: feed), "meetings");
+
+        Assert.Contains("<a class=\"join\" href=\"https://meet.google.com/abc-defg-hij\" target=\"_blank\" rel=\"noopener\"", meetings);
+        Assert.Contains("<svg", meetings);
+    }
+
+    [Fact]
+    public void Meeting_without_an_https_video_link_shows_no_join_icon()
+    {
+        var feed = new MeetingsFeed(Today, "x", [new Meeting("09:00", "09:30", "Planning", false, ""), new Meeting("10:00", "10:30", "Sync", false, "", "javascript:alert(1)")]);
+
+        var meetings = Section(Render(meetings: feed), "meetings");
+
+        Assert.DoesNotContain("class=\"join\"", meetings);
+    }
+
+    [Fact]
     public void Meeting_carries_start_and_end_instants_for_the_browser()
     {
         var feed = new MeetingsFeed(Today, "x", [new Meeting("09:00", "09:30", "Planning", false, "")]);
