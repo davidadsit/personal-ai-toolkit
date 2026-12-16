@@ -14,12 +14,12 @@ Calendar is read-only. Never send email. Change Gmail only as a step says. The o
 ## 1. Meetings
 
 1. List today's events from Google Calendar. Leave out events the user declined.
-2. Mark a meeting `critical` when it matches one of the `criticalRules`, and give a one-line `reason`. A 1:1 counts when the other attendee is on the `keyPeople` list.
+2. Mark a meeting `critical` when it matches one of the `criticalRules`. A 1:1 counts when the other attendee is on the `keyPeople` list.
 3. Write the whole day to `dashboard/meetings.json`, in start order:
 
 ```json
 { "date": "YYYY-MM-DD", "refreshed": "YYYY-MM-DD HH:mm",
-  "meetings": [ { "start": "HH:mm", "end": "HH:mm", "title": "…", "critical": false, "reason": "", "link": "" } ] }
+  "meetings": [ { "start": "HH:mm", "end": "HH:mm", "title": "…", "critical": false, "link": "" } ] }
 ```
 
 Set `link` to the event's video meeting link: its conference data entry point, or failing that a Google Meet, Zoom or Teams `https://` URL in its location or description. Leave it empty when there is none.

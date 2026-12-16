@@ -338,21 +338,20 @@ public class PageRendererTests
     }
 
     [Fact]
-    public void Critical_meeting_shows_badge_reason_and_twelve_hour_times()
+    public void Critical_meeting_shows_badge_and_twelve_hour_times()
     {
-        var feed = new MeetingsFeed(Today, "x", [new Meeting("09:00", "13:30", "Planning", true, "I run this")]);
+        var feed = new MeetingsFeed(Today, "x", [new Meeting("09:00", "13:30", "Planning", true)]);
 
         var meetings = Section(Render(meetings: feed), "meetings");
 
         Assert.Contains("9:00 AM–1:30 PM", meetings);
-        Assert.Contains("Critical", meetings);
-        Assert.Contains("I run this", meetings);
+        Assert.Contains("<span class=\"badge\">Critical</span></li>", meetings);
     }
 
     [Fact]
     public void Meeting_with_a_video_link_shows_a_join_icon_that_opens_a_new_tab()
     {
-        var feed = new MeetingsFeed(Today, "x", [new Meeting("09:00", "09:30", "Planning", false, "", "https://meet.google.com/abc-defg-hij")]);
+        var feed = new MeetingsFeed(Today, "x", [new Meeting("09:00", "09:30", "Planning", false, "https://meet.google.com/abc-defg-hij")]);
 
         var meetings = Section(Render(meetings: feed), "meetings");
 
@@ -363,7 +362,7 @@ public class PageRendererTests
     [Fact]
     public void Meeting_without_an_https_video_link_shows_no_join_icon()
     {
-        var feed = new MeetingsFeed(Today, "x", [new Meeting("09:00", "09:30", "Planning", false, ""), new Meeting("10:00", "10:30", "Sync", false, "", "javascript:alert(1)")]);
+        var feed = new MeetingsFeed(Today, "x", [new Meeting("09:00", "09:30", "Planning", false), new Meeting("10:00", "10:30", "Sync", false, "javascript:alert(1)")]);
 
         var meetings = Section(Render(meetings: feed), "meetings");
 
@@ -373,7 +372,7 @@ public class PageRendererTests
     [Fact]
     public void Meeting_carries_start_and_end_instants_for_the_browser()
     {
-        var feed = new MeetingsFeed(Today, "x", [new Meeting("09:00", "09:30", "Planning", false, "")]);
+        var feed = new MeetingsFeed(Today, "x", [new Meeting("09:00", "09:30", "Planning", false)]);
 
         var meetings = Section(Render(meetings: feed), "meetings");
 
@@ -486,7 +485,7 @@ public class PageRendererTests
     [Fact]
     public void Meetings_heading_shows_todays_count_before_the_calendar_link()
     {
-        var feed = new MeetingsFeed(Today, "x", [new Meeting("09:00", "09:30", "Planning", false, ""), new Meeting("13:00", "13:30", "Lunch", false, "")]);
+        var feed = new MeetingsFeed(Today, "x", [new Meeting("09:00", "09:30", "Planning", false), new Meeting("13:00", "13:30", "Lunch", false)]);
 
         Assert.Contains("<h2 class=\"label\"><span>Meetings today <span class=\"panel-count\">(2)</span></span> <a href", Section(Render(meetings: feed), "meetings"));
     }
@@ -494,7 +493,7 @@ public class PageRendererTests
     [Fact]
     public void Meetings_heading_shows_no_count_when_not_refreshed_today()
     {
-        var feed = new MeetingsFeed(Today.AddDays(-1), "x", [new Meeting("09:00", "09:30", "Planning", false, "")]);
+        var feed = new MeetingsFeed(Today.AddDays(-1), "x", [new Meeting("09:00", "09:30", "Planning", false)]);
 
         Assert.DoesNotContain("panel-count", Section(Render(meetings: feed), "meetings"));
     }

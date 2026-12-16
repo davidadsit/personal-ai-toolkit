@@ -30,7 +30,7 @@ public sealed class GeneratingTheDashboardTests : IDisposable
             """);
         WriteFile("projects/rust.md", "## Plan\n- [ ] P2.1. Read the book\n");
         WriteFile("projects/taxes.md", "## Plan\n- [x] P3.1. File the return (done 2026-04-10)\n");
-        WriteFile("dashboard/meetings.json", """{ "date": "2026-11-18", "refreshed": "2026-11-18 08:00", "meetings": [ { "start": "09:00", "end": "09:30", "title": "Planning", "critical": true, "reason": "I run this meeting" } ] }""");
+        WriteFile("dashboard/meetings.json", """{ "date": "2026-11-18", "refreshed": "2026-11-18 08:00", "meetings": [ { "start": "09:00", "end": "09:30", "title": "Planning", "critical": true } ] }""");
         WriteFile("dashboard/emails.json", """{ "refreshed": "2026-11-18 08:00", "emails": [ { "from": "Alex Example", "subject": "Quote for cabinets", "received": "2026-11-16", "why": "Approve the quote by Friday", "link": "https://mail.google.com/mail/u/0/#inbox/abc123", "thread": "abc123" } ] }""");
         WriteFile("dashboard/open-items.json", """{ "items": [ { "code": "A1", "kind": "action", "text": "Book the **plumber**", "raised": "2026-11-15" } ] }""");
     }
@@ -78,7 +78,7 @@ public sealed class GeneratingTheDashboardTests : IDisposable
         var page = GeneratePage();
 
         Assert.Contains("9:00 AM–9:30 AM", page);
-        Assert.Contains("I run this meeting", page);
+        Assert.Contains("<span class=\"badge\">Critical</span>", page);
         Assert.Contains("Quote for cabinets", page);
         Assert.Contains("Book the <strong>plumber</strong>", page);
     }

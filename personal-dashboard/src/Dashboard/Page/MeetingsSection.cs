@@ -44,7 +44,7 @@ public static class MeetingsSection
         var end = MeetingTime.ToInstant(date, meeting.End, timeZone).ToUnixTimeMilliseconds();
         var id = Encode($"{date:yyyy-MM-dd} {meeting.Start} {meeting.Title}");
         var critical = meeting.Critical
-            ? $"""<span class="badge">Critical</span><div class="reason">{Encode(meeting.Reason)}</div>"""
+            ? $"""<span class="badge">Critical</span>"""
             : "";
         return $"""<li class="meeting{(meeting.Critical ? " critical" : "")}" data-id="{id}" data-start="{start}" data-end="{end}"><span class="time">{MeetingTime.ToDisplay(meeting.Start)}–{MeetingTime.ToDisplay(meeting.End)}</span> {Encode(meeting.Title)}{Join(meeting.Link)}{critical}</li>""";
     }

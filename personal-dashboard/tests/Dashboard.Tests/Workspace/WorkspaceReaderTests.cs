@@ -85,7 +85,7 @@ public sealed class WorkspaceReaderTests : IDisposable
     [Fact]
     public void Reads_the_three_feeds()
     {
-        WriteFile("dashboard/meetings.json", """{ "date": "2026-11-17", "refreshed": "2026-11-17 08:05", "meetings": [ { "start": "09:00", "end": "09:30", "title": "Planning", "critical": true, "reason": "I run it" } ] }""");
+        WriteFile("dashboard/meetings.json", """{ "date": "2026-11-17", "refreshed": "2026-11-17 08:05", "meetings": [ { "start": "09:00", "end": "09:30", "title": "Planning", "critical": true } ] }""");
         WriteFile("dashboard/emails.json", """{ "refreshed": "2026-11-17 08:05", "emails": [ { "from": "Alex", "subject": "Quote", "received": "2026-11-16", "why": "Approve", "link": "https://mail.google.com/x", "thread": "abc" } ] }""");
         WriteFile("dashboard/open-items.json", """{ "items": [ { "code": "A1", "kind": "action", "text": "Book", "raised": "2026-11-15", "project": "P1", "folder": "garden-shed" }, { "code": "Q1", "kind": "question", "text": "Why", "raised": "2026-11-16" } ] }""");
 
