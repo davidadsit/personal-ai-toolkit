@@ -280,7 +280,7 @@ Each project takes one of the theme's 10 colours, cycled by its position in the 
   - The file's date isn't today: "Not refreshed today. Run /dashboard."
   - No meetings: "No meetings today."
 - **Each meeting:** "h:mm AM–h:mm PM" and the title.
-  - **Video link:** when the meeting has a `link` that starts with `https://`, a video camera icon after the title links to it and opens a new tab. Any other link shows no icon.
+  - **Video link:** when the meeting has a `link` that starts with `https://`, a video camera icon at the right end of the row links to it and opens a new tab. Any other link shows no icon.
   - **Critical meetings:** a highlighted background and a "Critical" badge.
 - **Timing, checked every second in the browser:**
   - A meeting disappears once its end time passes.
