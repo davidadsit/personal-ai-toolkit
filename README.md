@@ -7,7 +7,7 @@ How I work with Claude Code day to day: the system prompts I give every session,
 | Folder | What it is |
 |---|---|
 | [prompts/](prompts) | `system_prompt.md` sets how Claude communicates with me. `system_prompt_for_coding.md` adds coding rules: test-driven development, simple design, tidy-first commits and ADRs. |
-| [shell/](shell) | Zsh aliases: `c` starts a session with the communication prompt, and `cc` adds the coding prompt. `install-skills.zsh` links the toolkit's skills into Claude Code. |
+| [shell/](shell) | Zsh aliases: `c` starts a session with the communication prompt, and `cc` adds the coding prompt. `install-skills.zsh` links the toolkit's skills into Claude Code. `announce-paused-work.zsh` is a session-start hook that names paused work and offers `/resume`. |
 | [skills/](skills) | Claude Code skills. `/pause` saves the current work to `PAUSED.md` in the working folder, and `/resume` picks it up after `/clear`, a restart or a reboot. |
 | [personal-dashboard/](personal-dashboard) | A local page with a kanban board built from plain-text project files, today's meetings, the emails that need me, and open items. Claude Code fills it from Google Calendar and Gmail, and sessions in other folders add their projects and questions to it. |
 
@@ -18,7 +18,8 @@ How I work with Claude Code day to day: the system prompts I give every session,
 3. Edit the prompts to fit how you work. They're written for me, so change anything that doesn't fit you.
 4. Run `shell/install-skills.zsh` to link each folder in `skills/` into `~/.claude/skills`. Run it again after adding a skill. It never replaces a skill that is not its own link.
 5. Add `PAUSED.md` to your global git ignore file (`~/.config/git/ignore` unless `core.excludesFile` names another), so a paused handoff is never committed.
-6. For the dashboard, follow [personal-dashboard/README.md](personal-dashboard/README.md). It needs the .NET 10 SDK, `jq`, `curl`, and Claude Code with the Google Calendar and Gmail connectors.
+6. Add `shell/announce-paused-work.zsh` to `~/.claude/settings.json` as a `SessionStart` hook with the matcher `startup|clear`, so a new session tells you when its folder holds paused work. It needs `jq`.
+7. For the dashboard, follow [personal-dashboard/README.md](personal-dashboard/README.md). It needs the .NET 10 SDK, `jq`, `curl`, and Claude Code with the Google Calendar and Gmail connectors.
 
 ## Keep personal data out of a public fork
 
