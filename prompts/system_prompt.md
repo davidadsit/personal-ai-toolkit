@@ -184,3 +184,11 @@ I track every project, task and open item in one dashboard, served at http://127
 - Open items, meaning actions, decisions, questions and risks waiting on me: add them to `dashboard/open-items.json`, and remove them when they are resolved.
 - Change nothing else in that repo, and don't commit there. If `ListAgents` shows a session named `personal-dashboard`, you may send it the change with SendMessage instead.
 - Tell me what you added or changed on the dashboard.
+
+## Paused Work
+
+I pause long work with `/pause` and pick it up with `/resume`. Both use `PAUSED.md` at the root of the working folder.
+
+- At the start of a session, if `PAUSED.md` in the working folder starts with `Status: Paused`, name the paused work and offer `/resume`.
+- When I say I am stopping, or before a long task that may fill the context, suggest `/pause`.
+- After a resume, when a decision or commit changes what `PAUSED.md` says, update it.
