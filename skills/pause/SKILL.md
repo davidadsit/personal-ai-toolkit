@@ -44,7 +44,7 @@ Status: Paused YYYY-MM-DD
 
 - Folder: <absolute path>
 - Branch and HEAD: <branch, short SHA and subject, or "not a git repository">
-- Uncommitted files: <list, and whether they belong to this work>
+- Uncommitted files: <list from git status, never PAUSED.md itself, and whether they belong to this work>
 - Running: <background processes left running, or "nothing">
 - Half done: <anything partly applied that must be finished or undone first>
 
